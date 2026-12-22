@@ -1,53 +1,99 @@
-import AccessAlarmIcon from '@mui/icons-material/AccessAlarm'
-import ThreeDRotation from '@mui/icons-material/ThreeDRotation'
-import HomeIcon from '@mui/icons-material/Home'
-import { pink } from '@mui/material/colors'
-import Typography from '@mui/material/Typography'
+
 import {
 
   useColorScheme
 } from '@mui/material/styles'
-import Button from '@mui/material/Button'
 
-function ModeToggle() {
+
+import InputLabel from '@mui/material/InputLabel'
+import MenuItem from '@mui/material/MenuItem'
+import FormControl from '@mui/material/FormControl'
+import Select from '@mui/material/Select'
+import LightModeIcon from '@mui/icons-material/LightMode'
+import DarkModeIcon from '@mui/icons-material/DarkMode'
+import Brightness6Icon from '@mui/icons-material/Brightness6'
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+
+function ModeSelect() {
   const { mode, setMode } = useColorScheme()
+
+  const handleChange = (event) => {
+    // setAge(event.target.value)
+    const selectedMode = event.target.value
+
+    setMode(selectedMode)
+  }
+
   return (
-    <Button
-      onClick={() => {
-        setMode(mode === 'light' ? 'dark' : 'light')
-      }}
-    >
-      {mode === 'light' ? 'Turn dark' : 'Turn light'}
-    </Button>
+    <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+      <InputLabel id="label-select-dark-light-mode">Mode</InputLabel>
+      <Select
+        labelId="label-select-dark-light-mode"
+        id="select-dark-light-mode"
+        value={mode}
+        label="Mode"
+        onChange={handleChange}
+      >
+
+
+        <MenuItem value="light">
+          <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
+            <LightModeIcon/> Light
+          </div>
+        </MenuItem>
+        <MenuItem value="system">
+          <Box sx={{ display:'flex', alignItems:'center', gap:'10px' }}>
+            <Brightness6Icon/> System
+          </Box>
+        </MenuItem>
+        <MenuItem value="dark">
+          <Box sx={{ display:'flex', alignItems:'center', gap:'10px' }}>
+            <DarkModeIcon/> Dark
+          </Box>
+        </MenuItem>
+      </Select>
+    </FormControl>
   )
 }
+
+
 function App() {
 
 
   return (
     <>
-
-      <ModeToggle />
-      <hr />
-      <Typography variant="h6" color={'text.secondary'} component="h5" sx={{ mb: 2 }}>
+      <Container disableGutters maxWidth={false } sx={{ height:'100vh' }}>
 
 
-          Material UI Vite.js example
-      </Typography>
+        <Box sx={{
+          maxWidth:'false',
+          backgroundColor:'primary.light',
+          width:'100%',
+          height: (theme) => theme.trello.appBarHeight,
+          display:'flex',
+          alignItems:'center'
 
-      <div>TuanDuyDev</div>
-      <Button variant="text">Text</Button>
-      <Button variant="contained">Contained</Button>
-      <Button variant="outlined">Outlined</Button>
-      <AccessAlarmIcon/>
-      <ThreeDRotation/>
-      <HomeIcon />
-      <HomeIcon color="primary" />
-      <HomeIcon color="secondary" />
-      <HomeIcon color="success" />
-      <HomeIcon color="action" />
-      <HomeIcon color="disabled" />
-      <HomeIcon sx={{ color: pink[100] }} />
+
+        }}> <ModeSelect/></Box>
+        <Box sx={{
+          backgroundColor:'primary.dark',
+          width:'100%',
+          height: (theme) => theme.trello.boardBarHeight,
+          display:'flex',
+          alignItems:'center'
+
+
+        }}> Board Bar</Box>
+        <Box sx={{ backgroundColor:'primary.main',
+          wight:'100%',
+          height:(theme) => `calc(100vh - ${theme.trello.appBarHeight} - ${theme.trello.boardBarHeight})`,
+          display:'flex',
+          alignItems:'center' }}>
+
+          Board Content
+        </Box>
+      </Container>
     </>
   )
 }
