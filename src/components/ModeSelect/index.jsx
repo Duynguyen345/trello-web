@@ -24,7 +24,7 @@ function ModeSelect() {
   }
 
   return (
-    <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+    <FormControl size="small">
       <InputLabel id="label-select-dark-light-mode">Mode</InputLabel>
       <Select
         labelId="label-select-dark-light-mode"
@@ -36,18 +36,18 @@ function ModeSelect() {
 
 
         <MenuItem value="light">
-          <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-            <LightModeIcon/> Light
-          </div>
+          <Box sx={{ display:'flex', alignItems:'center', gap:'10px' }}>
+            <LightModeIcon fontSize='small'/> Light
+          </Box>
         </MenuItem>
         <MenuItem value="system">
           <Box sx={{ display:'flex', alignItems:'center', gap:'10px' }}>
-            <Brightness6Icon/> System
+            <Brightness6Icon fontSize='small'/> System
           </Box>
         </MenuItem>
         <MenuItem value="dark">
           <Box sx={{ display:'flex', alignItems:'center', gap:'10px' }}>
-            <DarkModeIcon/> Dark
+            <DarkModeIcon fontSize='small'/> Dark
           </Box>
         </MenuItem>
       </Select>
