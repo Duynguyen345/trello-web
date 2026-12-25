@@ -26,7 +26,9 @@ function AppBar() {
       display:'flex',
       alignItems:'center',
       justifyContent:'space-between',
-      px: 2
+      px: 2,
+      gap: 2,
+      overflowX: 'auto'
 
     }}>
       < Box sx={{ display:'flex', alignItems:'center', gap:2 }}>
@@ -35,16 +37,20 @@ function AppBar() {
           <SvgIcon component={trelloLogo} inheritViewBox sx={{ color:'primary.main' }}/>
           <Typography variant='span' sx={{ fontSize:'1.2rem', fontWeight:'bold', color:'primary.main' }}>Trello</Typography>
         </Box>
-        <Workspaces/>
-        <Recent/>
-        <Starred/>
 
 
-        <Templates/>
+        <Box sx={{ display:{ xs: 'none', md: 'flex' }, gap:1 }}>
+          <Workspaces/>
+          <Recent/>
+          <Starred/>
+          <Templates/>
+        </Box>
+
+
         <Button variant="outlined">Create</Button>
       </Box>
       <Box sx={{ display:'flex', alignItems:'center', gap:2, pr:2 }}>
-        <TextField id="outlined-search" label="Search..." type="search" size='small' />
+        <TextField id="outlined-search" label="Search..." type="search" size='small' sx={{ minWidth:'120px' }}/>
         <ModeSelect/>
         <Tooltip title="Notification">
           <Badge color="secondary" variant="dot" sx={{ cursor:'pointer' }}>
