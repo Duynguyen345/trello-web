@@ -35,7 +35,7 @@ function Profiles() {
           aria-expanded={open ? 'true' : undefined}
         >
           <Avatar
-            sx={{ width:34, height:34 }}
+            sx={{ width:36, height:36 }}
             alt='eren  yeager'
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzCcl4lSeZv46yMqcoMbm_D0G9yKNEl9Wr1tN_5tNgwA&s=10"
           >
