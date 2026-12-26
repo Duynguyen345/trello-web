@@ -15,7 +15,7 @@ import Tooltip from '@mui/material/Tooltip'
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline'
 import LibraryAddIcon from '@mui/icons-material/LibraryAdd'
-
+import SearchIcon from '@mui/icons-material/Search';import InputAdornment from '@mui/material/InputAdornment'
 import Profiles from './Menus/Profiles'
 
 function AppBar() {
@@ -29,14 +29,15 @@ function AppBar() {
       px: 2,
       justifyContent:'space-between',
       gap: 2,
-      overflowX: 'auto'
+      overflowX: 'auto',
+      bgcolor: (theme) => (theme.palette.mode ==='dark'?'#2c3e50':'#1565c0')
 
     }}>
       < Box sx={{ display:'flex', alignItems:'center', gap:2 }}>
-        <AppsIcon sx={{ color:'primary.main' }}/>
+        <AppsIcon sx={{ color:'white' }}/>
         <Box sx={{ display:'flex', alignItems:'center', gap:0.5 }}>
-          <SvgIcon component={trelloLogo} inheritViewBox sx={{ color:'primary.main' }}/>
-          <Typography variant='span' sx={{ fontSize:'1.2rem', fontWeight:'bold', color:'primary.main' }}>Trello</Typography>
+          <SvgIcon component={trelloLogo} inheritViewBox sx={{ color:'white' }}/>
+          <Typography variant='span' sx={{ fontSize:'1.2rem', fontWeight:'bold', color:'white' }}>Trello</Typography>
         </Box>
 
 
@@ -48,18 +49,40 @@ function AppBar() {
         </Box>
 
 
-        <Button startIcon={<LibraryAddIcon/>} variant="outlined">Create</Button>
+        <Button
+          sx={{ color:'white',
+            border:'none',
+            '&:hover': { border:'none' }
+          }}
+          startIcon={<LibraryAddIcon/>}
+          variant="outlined">
+          Create
+        </Button>
       </Box>
       <Box sx={{ display:'flex', alignItems:'center', gap:2, pr:2 }}>
-        <TextField id="outlined-search" label="Search..." type="search" size='small' sx={{ minWidth:'120px' }}/>
+        <TextField
+          id="outlined-search"
+          label="Search..."
+          type="search"
+          size='small'
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon sx={{ color:'white' }}/>
+              </InputAdornment>
+            )
+          }}
+          sx={{
+            minWidth:'120px',
+            maxWidth:'170px' }}/>
         <ModeSelect/>
         <Tooltip title="Notification">
           <Badge color="secondary" variant="dot" sx={{ cursor:'pointer' }}>
-            <NotificationsNoneIcon sx={{ color:'primary.main' }}/>
+            <NotificationsNoneIcon sx={{ color:'white' }}/>
           </Badge>
         </Tooltip>
         <Tooltip title="Help">
-          <Badge color="secondary" sx={{ cursor:'pointer', color:'primary.main' }}>
+          <Badge color="secondary" sx={{ cursor:'pointer', color:'white' }}>
             <HelpOutlineIcon />
           </Badge>
         </Tooltip>

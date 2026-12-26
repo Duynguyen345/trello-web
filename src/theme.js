@@ -8,20 +8,20 @@ const theme = extendTheme({
     boardBarHeight:'58px'
   },
   colorSchemes: {
-    light: {
-      palette: {
-        primary: teal,
-        secondary: deepOrange
-      },
-      spacing: (factor) => `${0.25 * factor}rem`
-    },
-    dark: {
-      palette: {
-        primary: cyan,
-        secondary: orange
-      },
-      spacing: (factor) => `${0.25 * factor}rem`
-    }
+    // light: {
+    //   palette: {
+    //     primary: teal,
+    //     secondary: deepOrange
+    //   },
+    //   spacing: (factor) => `${0.25 * factor}rem`
+    // },
+    // dark: {
+    //   palette: {
+    //     primary: cyan,
+    //     secondary: orange
+    //   },
+    //   spacing: (factor) => `${0.25 * factor}rem`
+    // }
   },
   components: {
     MuiCssBaseline:{
@@ -55,7 +55,7 @@ const theme = extendTheme({
       styleOverrides: {
         // Name of the slot
         root: ({ theme }) => ({
-          color: theme.palette.primary.main,
+          // color: theme.palette.primary.main,
           fontSize: '0.875rem'
         })
       }
@@ -65,16 +65,16 @@ const theme = extendTheme({
       // Name of the slot
         root: ({ theme }) => {
           return {
-            color: theme.palette.primary.main,
+            // color: theme.palette.primary.main,
             fontSize:'0.875rem',
-            '.MuiOutlinedInput-notchedOutline':{
-              borderColor: theme.palette.primary.light
-            },
-            '&:hover':{
-              '.MuiOutlinedInput-notchedOutline':{
-                borderColor: theme.palette.primary.main
-              }
-            },
+            // '.MuiOutlinedInput-notchedOutline':{
+            //   borderColor: theme.palette.primary.light
+            // },
+            // '&:hover':{
+            //   '.MuiOutlinedInput-notchedOutline':{
+            //     borderColor: theme.palette.primary.main
+            //   }
+            // },
             '& fieldset':{
               borderWith:'1px !important'
             }
