@@ -1,12 +1,16 @@
-import { BorderColor } from '@mui/icons-material'
 
 import { experimental_extendTheme as extendTheme } from '@mui/material/styles'
+
+const APP_BAR_HEIGHT = '58px'
+const BOARD_BAR_HEIGHT = '60px'
+const BOARD_CONTENT_HEIGHT = `calc(100vh - ${APP_BAR_HEIGHT} - ${BOARD_BAR_HEIGHT})`
 
 // Create a theme instance.
 const theme = extendTheme({
   trello:{
-    appBarHeight:'60px',
-    boardBarHeight:'58px'
+    appBarHeight: APP_BAR_HEIGHT,
+    boardBarHeight: BOARD_BAR_HEIGHT,
+    boardContentHeight: BOARD_CONTENT_HEIGHT
   },
   colorSchemes: {
     light:{},
@@ -16,15 +20,16 @@ const theme = extendTheme({
     MuiCssBaseline:{
       styleOverrides:{
         body:{
-          '*::-webkit-scrollbar':{
-            with: '8px',
+          // Custom scrollbar (source: MUI CssBaseline / WebKit scrollbar docs)
+          '*::-webkit-scrollbar': {
+            width: '8px',
             height: '8px'
           },
-          '*::-webkit-scrollbar-thumb':{
+          '*::-webkit-scrollbar-thumb': {
             backgroundColor: '#dcdde1',
             borderRadius: '8px'
           },
-          '*::-webkit-scrollbar-thumb:hover':{
+          '*::-webkit-scrollbar-thumb:hover': {
             backgroundColor: 'white'
           }
         }
@@ -49,6 +54,13 @@ const theme = extendTheme({
         }
       }
     },
+    MuiTypography: {
+      styleOverrides: {
+        root:{
+          '&.MuiTypography-body1':{ fontSize:'0.875rem' }
+        }
+      }
+    },
     MuiOutlinedInput: {
       styleOverrides: {
       // Name of the slot
@@ -65,6 +77,14 @@ const theme = extendTheme({
 
           }
         }
+      }
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: theme.palette.mode === 'dark' ? '#1e1f26' : '#ffffff',
+          backgroundImage: 'none'
+        })
       }
     }
   }
