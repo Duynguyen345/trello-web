@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import Columns from './Columns/Columns'
-
-
+import Button from '@mui/material/Button'
+import NoteAddIcon from '@mui/icons-material/NoteAdd'
 function ListColumns() {
 
   return (
@@ -18,7 +18,21 @@ function ListColumns() {
 
         <Columns/>
         <Columns/>
-
+        {/* Box add new column CTA */}
+        <Box sx={{
+          minWidth: '200px',
+          maxWidth: '200px',
+          mx: 2,
+          borderRadius: '6px',
+          height: 'fit-content',
+          bgcolor: '#ffffff3d'
+        }}>
+          <Button
+            sx={{ color:'white', width: '100%', justifyContent: 'flex-start', pl:2.5, py: 1
+            }}
+            startIcon={<NoteAddIcon/>}>
+              Add new column</Button>
+        </Box>
       </Box>
     </div>
   )

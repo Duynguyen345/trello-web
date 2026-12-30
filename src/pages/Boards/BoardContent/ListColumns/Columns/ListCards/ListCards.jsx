@@ -29,6 +29,16 @@ export default function ListCards() {
 
       <Card/>
       <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+      <Card temporaryHideMedia/>
+
     </Box>
   )
 }
